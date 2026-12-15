@@ -1,0 +1,60 @@
+nctId,start_year,region,is_industry,setting,age_cap_85,n_total,n_ge65,pct_ge65
+NCT00195013,2003.0,North America,False,Early/Perioperative,False,30,5,16.67
+NCT02000622,2014.0,Multiregional,True,Metastatic/Advanced,False,302,15,4.97
+NCT02028507,2014.0,Europe,False,Early/Perioperative,False,601,210,34.94
+NCT00089141,2004.0,North America,False,Other/Unspecified,False,151,10,6.62
+NCT01905592,2014.0,Multiregional,True,Metastatic/Advanced,False,206,12,5.83
+NCT01610284,2012.0,Multiregional,True,Metastatic/Advanced,False,1147,440,38.36
+NCT02518191,2015.0,Asia-Pacific,False,Early/Perioperative,True,330,0,0.0
+NCT00667251,2008.0,Multiregional,True,Metastatic/Advanced,False,652,129,19.79
+NCT02054338,2006.0,Unknown,True,Metastatic/Advanced,True,1004,138,13.75
+NCT03686215,2019.0,North America,True,Other/Unspecified,False,406,195,48.03
+NCT00262067,2005.0,Multiregional,True,Metastatic/Advanced,False,1237,277,22.39
+NCT03734029,2018.0,Multiregional,True,Metastatic/Advanced,False,557,131,23.52
+NCT00332709,2006.0,Europe,True,Early/Perioperative,False,76,0,0.0
+NCT02692755,2016.0,North America,False,Metastatic/Advanced,False,35,15,42.86
+NCT03529110,2018.0,Multiregional,True,Metastatic/Advanced,False,524,106,20.23
+NCT03901339,2019.0,Multiregional,True,Metastatic/Advanced,False,543,140,25.78
+NCT01419717,2011.0,Multiregional,True,Other/Unspecified,False,129,69,53.49
+NCT01953003,2013.0,Asia-Pacific,True,Metastatic/Advanced,True,112,3,2.68
+NCT00041119,2002.0,North America,False,Early/Perioperative,False,3871,472,12.19
+NCT03125902,2017.0,Multiregional,True,Metastatic/Advanced,False,651,153,23.5
+NCT01084876,2010.0,Asia-Pacific,True,Metastatic/Advanced,False,475,56,11.79
+NCT03523585,2018.0,Multiregional,True,Metastatic/Advanced,False,608,123,20.23
+NCT01492101,2011.0,Multiregional,True,Metastatic/Advanced,False,852,169,19.84
+NCT02600923,2016.0,Other/ROW,True,Metastatic/Advanced,False,130,41,31.54
+NCT00080301,2003.0,Multiregional,True,Metastatic/Advanced,False,1031,93,9.02
+NCT02104830,2013.0,Europe,True,Other/Unspecified,True,128,0,0.0
+NCT00072462,2003.0,Multiregional,False,Early/Perioperative,True,2980,670,22.48
+NCT01355523,2011.0,Europe,False,Early/Perioperative,True,54,18,33.33
+NCT00245050,2004.0,North America,False,Metastatic/Advanced,False,34,20,58.82
+NCT03778931,2019.0,Multiregional,True,Metastatic/Advanced,False,478,215,44.98
+NCT01077154,2010.0,Multiregional,True,Early/Perioperative,False,4509,590,13.08
+NCT00671918,2008.0,Multiregional,True,Other/Unspecified,False,179,59,32.96
+NCT02104895,2005.0,Unknown,False,Metastatic/Advanced,False,520,220,42.31
+NCT03294330,2017.0,North America,False,Other/Unspecified,False,35,18,51.43
+NCT01106040,2010.0,North America,True,Other/Unspecified,False,153,52,33.99
+NCT00688740,1997.0,Multiregional,True,Early/Perioperative,True,1491,89,5.97
+NCT00687102,2001.0,North America,False,Other/Unspecified,False,1498,1498,100.0
+NCT03794388,2019.0,Europe,False,Other/Unspecified,False,116,28,24.14
+NCT01000662,2009.0,North America,False,Other/Unspecified,False,412,89,21.6
+NCT04862585,2021.0,North America,False,Other/Unspecified,False,89,20,22.47
+NCT01772472,2013.0,Multiregional,True,Early/Perioperative,False,1486,126,8.48
+NCT03096847,2016.0,Europe,True,Metastatic/Advanced,False,502,246,49.0
+NCT00074152,2002.0,Multiregional,False,Metastatic/Advanced,False,162,31,19.14
+NCT00516269,2004.0,North America,False,Other/Unspecified,False,38,2,5.26
+NCT04305496,2020.0,Multiregional,True,Metastatic/Advanced,False,842,248,29.45
+NCT00600340,2008.0,Europe,False,Metastatic/Advanced,False,564,145,25.71
+NCT01091168,2009.0,Multiregional,True,Metastatic/Advanced,True,594,131,22.05
+NCT00863655,2009.0,Multiregional,True,Metastatic/Advanced,False,724,275,37.98
+NCT01095003,2009.0,Multiregional,True,Metastatic/Advanced,False,770,101,13.12
+NCT03199885,2019.0,North America,False,Metastatic/Advanced,False,190,39,20.53
+NCT00083174,2004.0,Multiregional,False,Other/Unspecified,False,4560,1621,35.55
+NCT00711529,2008.0,North America,False,Other/Unspecified,False,25,0,0.0
+NCT04815083,2021.0,North America,True,Other/Unspecified,False,57,22,38.6
+NCT00528567,2007.0,Multiregional,True,Metastatic/Advanced,False,2591,239,9.22
+NCT05113251,2021.0,Multiregional,True,Early/Perioperative,False,927,105,11.33
+NCT01300351,2011.0,Asia-Pacific,True,Metastatic/Advanced,False,221,27,12.22
+NCT00082433,2003.0,Multiregional,True,Metastatic/Advanced,False,1681,158,9.4
+NCT00703326,2008.0,Multiregional,True,Metastatic/Advanced,False,1144,190,16.61
+NCT00418028,2005.0,Europe,False,Metastatic/Advanced,True,195,75,38.46

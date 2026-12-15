@@ -1,0 +1,251 @@
+{
+  "its_newey_west": {
+    "all_age_cap_pct": {
+      "pre_slope_per_yr": 2.325,
+      "pre_slope_se": 1.26,
+      "pre_slope_p": 0.0898,
+      "level_change_2018": -9.534,
+      "level_change_se": 6.815,
+      "level_change_p": 0.1872,
+      "slope_change_per_yr": -0.859,
+      "slope_change_se": 1.298,
+      "slope_change_p": 0.5206,
+      "post_slope_per_yr": 1.466
+    },
+    "wm_age_cap_pct": {
+      "pre_slope_per_yr": 0.123,
+      "pre_slope_se": 0.69,
+      "pre_slope_p": 0.8618,
+      "level_change_2018": -11.97,
+      "level_change_se": 3.378,
+      "level_change_p": 0.004,
+      "slope_change_per_yr": 0.622,
+      "slope_change_se": 0.887,
+      "slope_change_p": 0.4966,
+      "post_slope_per_yr": 0.745
+    },
+    "ap_age_cap_pct": {
+      "pre_slope_per_yr": 2.894,
+      "pre_slope_se": 1.091,
+      "pre_slope_p": 0.0211,
+      "level_change_2018": -0.127,
+      "level_change_se": 4.701,
+      "level_change_p": 0.9789,
+      "slope_change_per_yr": -4.41,
+      "slope_change_se": 1.347,
+      "slope_change_p": 0.0066,
+      "post_slope_per_yr": -1.517
+    },
+    "wm_ecog_pct": {
+      "pre_slope_per_yr": 2.185,
+      "pre_slope_se": 0.931,
+      "pre_slope_p": 0.0368,
+      "level_change_2018": 2.235,
+      "level_change_se": 4.328,
+      "level_change_p": 0.615,
+      "slope_change_per_yr": -2.137,
+      "slope_change_se": 1.355,
+      "slope_change_p": 0.1408,
+      "post_slope_per_yr": 0.048
+    },
+    "wm_cns_pct": {
+      "pre_slope_per_yr": 2.218,
+      "pre_slope_se": 0.472,
+      "pre_slope_p": 0.0005,
+      "level_change_2018": -10.16,
+      "level_change_se": 2.658,
+      "level_change_p": 0.0024,
+      "slope_change_per_yr": -1.243,
+      "slope_change_se": 0.713,
+      "slope_change_p": 0.1067,
+      "post_slope_per_yr": 0.975
+    },
+    "wm_pulm_pct": {
+      "pre_slope_per_yr": 0.602,
+      "pre_slope_se": 0.312,
+      "pre_slope_p": 0.0771,
+      "level_change_2018": 3.604,
+      "level_change_se": 1.819,
+      "level_change_p": 0.071,
+      "slope_change_per_yr": 0.112,
+      "slope_change_se": 0.599,
+      "slope_change_p": 0.8548,
+      "post_slope_per_yr": 0.715
+    },
+    "wm_mean_imp": {
+      "pre_slope_per_yr": 0.138,
+      "pre_slope_se": 0.051,
+      "pre_slope_p": 0.0183,
+      "level_change_2018": -0.593,
+      "level_change_se": 0.297,
+      "level_change_p": 0.0693,
+      "slope_change_per_yr": -0.114,
+      "slope_change_se": 0.053,
+      "slope_change_p": 0.0515,
+      "post_slope_per_yr": 0.024
+    },
+    "all_mean_imp": {
+      "pre_slope_per_yr": 0.154,
+      "pre_slope_se": 0.023,
+      "pre_slope_p": 0,
+      "level_change_2018": -0.66,
+      "level_change_se": 0.16,
+      "level_change_p": 0.0014,
+      "slope_change_per_yr": -0.029,
+      "slope_change_se": 0.03,
+      "slope_change_p": 0.3499,
+      "post_slope_per_yr": 0.125
+    },
+    "ap_share_pct": {
+      "pre_slope_per_yr": 0.661,
+      "pre_slope_se": 0.644,
+      "pre_slope_p": 0.3255,
+      "level_change_2018": 0.509,
+      "level_change_se": 5.312,
+      "level_change_p": 0.9252,
+      "slope_change_per_yr": 2.225,
+      "slope_change_se": 0.657,
+      "slope_change_p": 0.0054,
+      "post_slope_per_yr": 2.886
+    }
+  },
+  "metabric_competing_risks": {
+    "aalen_johansen_by_age_band": {
+      "<65": {
+        "bc_5yr_pct": 18.04,
+        "bc_5yr_ci": [15.8, 20.29],
+        "other_5yr_pct": 1.42,
+        "other_5yr_ci": [0.73, 2.11],
+        "bc_10yr_pct": 27.42,
+        "bc_10yr_ci": [24.77, 30.08],
+        "other_10yr_pct": 4.6,
+        "other_10yr_ci": [3.33, 5.88]
+      },
+      "65–74": {
+        "bc_5yr_pct": 15.38,
+        "bc_5yr_ci": [12.27, 18.48],
+        "other_5yr_pct": 5.57,
+        "other_5yr_ci": [3.6, 7.54],
+        "bc_10yr_pct": 26.86,
+        "bc_10yr_ci": [22.98, 30.74],
+        "other_10yr_pct": 19.31,
+        "other_10yr_ci": [15.83, 22.8]
+      },
+      "≥75": {
+        "bc_5yr_pct": 18.19,
+        "bc_5yr_ci": [13.75, 22.63],
+        "other_5yr_pct": 15.49,
+        "other_5yr_ci": [11.32, 19.66],
+        "bc_10yr_pct": 27.56,
+        "bc_10yr_ci": [22.32, 32.8],
+        "other_10yr_pct": 36.4,
+        "other_10yr_ci": [30.69, 42.11]
+      }
+    },
+    "gray_test_p_bc_by_band": 0.4494,
+    "gray_test_p_other_by_band": 0,
+    "fine_gray_bc_death": {
+      "age_65_74_vs_lt65": {
+        "shr": 1.078,
+        "ci_lo": 0.898,
+        "ci_hi": 1.294,
+        "p": 0.42
+      },
+      "age_ge75_vs_lt65": {
+        "shr": 0.998,
+        "ci_lo": 0.784,
+        "ci_hi": 1.271,
+        "p": 0.99
+      }
+    },
+    "fine_gray_other_death": {
+      "age_65_74_vs_lt65": {
+        "shr": 3.163,
+        "ci_lo": 2.557,
+        "ci_hi": 3.912,
+        "p": 0
+      },
+      "age_ge75_vs_lt65": {
+        "shr": 5.78,
+        "ci_lo": 4.591,
+        "ci_hi": 7.276,
+        "p": 0
+      }
+    },
+    "older_ge65_aj_age70_vs_65_70": {
+      "Age 65-70 (Eligible)": {
+        "bc_5yr_pct": 17.01,
+        "other_5yr_pct": 4.17,
+        "bc_10yr_pct": 27.18,
+        "other_10yr_pct": 16.55
+      },
+      "Age >70 (Excluded)": {
+        "bc_5yr_pct": 16.04,
+        "other_5yr_pct": 11.86,
+        "bc_10yr_pct": 27.12,
+        "other_10yr_pct": 30.38
+      }
+    },
+    "older_ge65_gray_p_bc": 0.8261,
+    "older_ge65_gray_p_other": 1.7501e-06,
+    "older_ge65_fine_gray_age70_bc": {
+      "shr": 0.867,
+      "ci_lo": 0.674,
+      "ci_hi": 1.115,
+      "p": 0.27
+    },
+    "older_ge65_fine_gray_age70_other": {
+      "shr": 1.75,
+      "ci_lo": 1.397,
+      "ci_hi": 2.192,
+      "p": 1.1e-06
+    }
+  },
+  "r_cox_crosscheck": {
+    "scanb_all_ge76_vs_le65": {
+      "hr": 7.613,
+      "ci_lo": 6.543,
+      "ci_hi": 8.859,
+      "p": 6.86e-152
+    },
+    "scanb_older_gt70_vs_66_70": {
+      "hr": 2.951,
+      "ci_lo": 2.458,
+      "ci_hi": 3.544,
+      "p": 4.3399e-31
+    },
+    "metabric_all_ge75_vs_lt65": {
+      "hr": 3.248,
+      "ci_lo": 2.771,
+      "ci_hi": 3.806,
+      "p": 5.8204e-48
+    },
+    "metabric_older_gt70_vs_65_70": {
+      "hr": 1.597,
+      "ci_lo": 1.34,
+      "ci_hi": 1.904,
+      "p": 1.6884e-07
+    },
+    "mskchord_older_modal": {
+      "hr": 1.399,
+      "ci_lo": 1.107,
+      "ci_hi": 1.767,
+      "p": 0.0049
+    },
+    "mskchord_older_implicit": {
+      "hr": 1.674,
+      "ci_lo": 1.415,
+      "ci_hi": 1.98,
+      "p": 1.7784e-09
+    }
+  },
+  "r_msk_cox_zph_p": {
+    "c_age75": 0.291,
+    "c_ecog": 0.0182,
+    "c_cns": 0.8058,
+    "c_malig": 0.5856,
+    "hr_pos": 4.5417e-06,
+    "her2_pos": 0.6324,
+    "global": 0.0002
+  }
+}

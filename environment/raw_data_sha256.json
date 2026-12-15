@@ -1,0 +1,221 @@
+{
+  "total_files": 43,
+  "total_bytes": 271104759,
+  "files": [
+    {
+      "relative_path": "DATA_MANIFEST.json",
+      "bytes": 4163,
+      "sha256": "18bba19a38deffaf780d4898a8623deff963988418f717caec427c2d8c582661"
+    },
+    {
+      "relative_path": "SHA256SUMS.txt",
+      "bytes": 925,
+      "sha256": "ca5daa1af8d5e769457b5d918acbc89318f6149df1965a8c68fac49b52167683"
+    },
+    {
+      "relative_path": "fda_reviews/AFINITOR_BOLERO2.pdf",
+      "bytes": 10035437,
+      "sha256": "eb5bc07f5e5a54db4990391b052d3969b2316db7d9d6f4aad30c303d12a2f689"
+    },
+    {
+      "relative_path": "fda_reviews/DATROWAY_TB01.pdf",
+      "bytes": 8436174,
+      "sha256": "e64424990624d2f68ee0e67fd423d676edc8129067c5b305f5fb04ecd9e3bed5"
+    },
+    {
+      "relative_path": "fda_reviews/IBRANCE_PALOMA2_s004.pdf",
+      "bytes": 14742899,
+      "sha256": "f64026d4949a7e89a8249fab13efd14ca9270a90a9611cfcf0e43cf8b8df016f"
+    },
+    {
+      "relative_path": "fda_reviews/IBRANCE_PALOMA3_s002.pdf",
+      "bytes": 28392765,
+      "sha256": "339d4143b46b85d4e19103eaac4ce9ecd20229111eba208792901612cc063eb7"
+    },
+    {
+      "relative_path": "fda_reviews/INLURIYO_EMBER3.pdf",
+      "bytes": 22166828,
+      "sha256": "b0429f2e52fdf0aa6bb21236f0cb12421fbd789f240d4afa46bbf9b101522153"
+    },
+    {
+      "relative_path": "fda_reviews/ITOVEBI_INAVO120.pdf",
+      "bytes": 30892957,
+      "sha256": "fe4fc8acd26b73f3a6914311d1e86c6c22ba6e9f9828b57e9276c256e84eaa78"
+    },
+    {
+      "relative_path": "fda_reviews/KADCYLA_EMILIA_MedR.pdf",
+      "bytes": 4104388,
+      "sha256": "3e73a205da10604dffe231a075d29d03593197bfb5b50eb8c78b8d7ca12c60ff"
+    },
+    {
+      "relative_path": "fda_reviews/KADCYLA_EMILIA_StatR.pdf",
+      "bytes": 850876,
+      "sha256": "55ab4bc82993fc73c985d4d266727d27ec98676a9d0f61089a76a9c8b646dd5f"
+    },
+    {
+      "relative_path": "fda_reviews/KISQALI_M2_Multi.pdf",
+      "bytes": 8080528,
+      "sha256": "36f4a292315d4701e5d0d0c24679ba84e9c852b598241ccbd79f629d5b6c42f3"
+    },
+    {
+      "relative_path": "fda_reviews/KISQALI_M3_M7_s001.pdf",
+      "bytes": 14337661,
+      "sha256": "349fb0d02d527f7e65660f3ab9822ef55a73861d53075957c01f39541da51ccf"
+    },
+    {
+      "relative_path": "fda_reviews/KISQALI_NATALEE_s018.pdf",
+      "bytes": 19868817,
+      "sha256": "f827de330403dacb9d0a43df173481a31e4032e96838482337b72b9de275e37c"
+    },
+    {
+      "relative_path": "fda_reviews/MARGENZA_SOPHIA.pdf",
+      "bytes": 9813805,
+      "sha256": "d18658fb855a1e5422eefd49a65de2dc9d937ddb11386117cab51578fcb981f4"
+    },
+    {
+      "relative_path": "fda_reviews/NERLYNX_ExteNET_Multi.pdf",
+      "bytes": 8369007,
+      "sha256": "945ecf4493c5503a71776dca9fbb3596886349296a0853218cad74fe0642a194"
+    },
+    {
+      "relative_path": "fda_reviews/ORSERDU_EMERALD.pdf",
+      "bytes": 8469889,
+      "sha256": "e4310d88b36db1e3e9578afb2ab32aa713c6bc2fad9ba38183cea7964262e231"
+    },
+    {
+      "relative_path": "fda_reviews/PERJETA_APHINITY_s118.pdf",
+      "bytes": 8320256,
+      "sha256": "45a150c935c39ae96cb08dadeacf63829973582aa3f1a669dc47d54acd863ff4"
+    },
+    {
+      "relative_path": "fda_reviews/PERJETA_CLEOPATRA_MedR.pdf",
+      "bytes": 6837737,
+      "sha256": "90a248b3573a95754bce397086973f89af133913f727f51295cdfa00967fa494"
+    },
+    {
+      "relative_path": "fda_reviews/PERJETA_CLEOPATRA_StatR.pdf",
+      "bytes": 993108,
+      "sha256": "1d34fd0272f47f58fb8f023912bf0f2b3169134348f19403c88238adbd02f391"
+    },
+    {
+      "relative_path": "fda_reviews/PIQRAY_SOLAR1.pdf",
+      "bytes": 4329933,
+      "sha256": "cb2ef7342b66800199d26670241a1afc58f75f804688102fd6403173fc8ae62b"
+    },
+    {
+      "relative_path": "fda_reviews/TALZENNA_EMBRACA.pdf",
+      "bytes": 5784024,
+      "sha256": "8e369ba91938cffc186ce0427281973e05ca30b867ddc6859342677595e4898e"
+    },
+    {
+      "relative_path": "fda_reviews/TRUQAP_CAPItello291.pdf",
+      "bytes": 6138466,
+      "sha256": "6ac34514ee92429a043e82d8ca26958202c18a033bb84c7ff5af2fff4a9a3a53"
+    },
+    {
+      "relative_path": "fda_reviews/TUKYSA_HER2CLIMB.pdf",
+      "bytes": 16586554,
+      "sha256": "a967fc68b6f00d4be32e3486ed89d627efa4d75e90cd267c7c62d20ed9d1acf0"
+    },
+    {
+      "relative_path": "fda_reviews/VERZENIO_M2_Multi.pdf",
+      "bytes": 14670988,
+      "sha256": "5a87361618959c3d3cc677252683346c921ab9d7c530411e6b1a017e2429f50c"
+    },
+    {
+      "relative_path": "fda_reviews/VERZENIO_M3_Multi.pdf",
+      "bytes": 4833210,
+      "sha256": "dac97c0db7ac5b7d301bca5e69e67b13de758dd0e78737505c53eaa6547f49d8"
+    },
+    {
+      "relative_path": "primary/ctgov_phase3_breast_all.csv",
+      "bytes": 3933443,
+      "sha256": "2abd8c167eccbca98054c22df162b475fea510de4b6d9212222bbff156f88959"
+    },
+    {
+      "relative_path": "primary/ctgov_phase3_breast_locations.json.gz",
+      "bytes": 42649,
+      "sha256": "034aee1b8535b21e65380c68f5ddb8540829efb43234cfb24eb0452cd89b5076"
+    },
+    {
+      "relative_path": "primary/ctgov_phase3_breast_with_results.json.gz",
+      "bytes": 291758,
+      "sha256": "4378c0581cd2b50e936aaf9dea40c73b62195b83c73c0fa706611b6b4f127ad8"
+    },
+    {
+      "relative_path": "primary/drugsfda_all_breast_reviews.json",
+      "bytes": 40371,
+      "sha256": "7bff6798019370400d593f5661476a27daf796c9a3ad1b0ebdba600751bee610"
+    },
+    {
+      "relative_path": "primary/drugsfda_modern_breast_approvals.json",
+      "bytes": 54190,
+      "sha256": "12c4f792c688ded2b547e8541f1afa1e1d845cc00e82fdfeb92bbac259ce8397"
+    },
+    {
+      "relative_path": "primary/fda_reviews_download_log.json",
+      "bytes": 2737,
+      "sha256": "75b0cb9a293fcaf195b9726392ea56569f12794ee7c35a4aab72027039563b26"
+    },
+    {
+      "relative_path": "primary/fda_toc_resolved_pdfs.json",
+      "bytes": 5418,
+      "sha256": "ff6a75d384ae6657fd0865e4a483e06f332f5c471270ee7134d0264b67ebe7e6"
+    },
+    {
+      "relative_path": "primary/openfda_breast_labels_uspi.json",
+      "bytes": 590908,
+      "sha256": "80f7eaa04ba672d6c24750e80ecf73efd0f3cf7089b0e34dd5400ada0505f350"
+    },
+    {
+      "relative_path": "validation/brca_metabric_clinical_patient.tsv",
+      "bytes": 408387,
+      "sha256": "2a6bbadc6e4b2b07c0505559d438da959fc5c9aba55c7194abc394e2d6454995"
+    },
+    {
+      "relative_path": "validation/brca_metabric_clinical_sample.tsv",
+      "bytes": 299020,
+      "sha256": "9a2291e065e2a0a5337b4eaeb09836e70b1bc3e1ed17714a013b53515697e6dc"
+    },
+    {
+      "relative_path": "validation/globocan_2024_breast_age_strata.json",
+      "bytes": 49976,
+      "sha256": "a101ea01edcd37cd9db5f91b4b71eeef6a89c1cd0c29337094af68fbaf9e8482"
+    },
+    {
+      "relative_path": "validation/globocan_gbd_portals_verified.json",
+      "bytes": 401,
+      "sha256": "71e25f527a2a478090b93463f49f03e4542abb8a397038e0332ee69db588970f"
+    },
+    {
+      "relative_path": "validation/msk_chord_2024_breast_clinical_patient.tsv",
+      "bytes": 911543,
+      "sha256": "c078a36bbf98512b60b361a32ea48494e37c303c9a12763c613b2cfaf5eb5129"
+    },
+    {
+      "relative_path": "validation/msk_chord_2024_breast_clinical_sample.tsv",
+      "bytes": 1426811,
+      "sha256": "8935b9176c9101c8af95031debdcce965002af71179f326f94c1c9b01f2382ee"
+    },
+    {
+      "relative_path": "validation/msk_chord_2024_breast_timeline_diagnosis.tsv.gz",
+      "bytes": 63475,
+      "sha256": "b9c6f39b9ac0a531666bae42a836299d78f44883d3683e8282b97e7bf7cd3d31"
+    },
+    {
+      "relative_path": "validation/msk_chord_2024_breast_timeline_performance_status.tsv.gz",
+      "bytes": 134763,
+      "sha256": "e946a4b0f6cc89b830c6b902d4fdb42f5cf399355bee199ee5c2a58b1644d720"
+    },
+    {
+      "relative_path": "validation/msk_chord_2024_breast_timeline_tumor_sites.tsv.gz",
+      "bytes": 533878,
+      "sha256": "a8dc40a1c1e61e06f0059b2cdcb3e44ff0ff1e695466ffa9cd655ab4dbf9a760"
+    },
+    {
+      "relative_path": "validation/scanb_staaf2022_clinical_MOESM2_ESM.xlsx",
+      "bytes": 5253636,
+      "sha256": "edf9947cbe6ff27ff058232792ddfa34b21e2e927f51d732638de379344ee419"
+    }
+  ]
+}
