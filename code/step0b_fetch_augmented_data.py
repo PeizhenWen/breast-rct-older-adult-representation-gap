@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Step 0b: Download & Verify Augmented Official Open-Access Datasets for Study
+Step 0b: Download & Verify Augmented Official Open-Access Datasets for Article 11 (B10)
 1. WHO/IARC GLOBOCAN 2024 v1.1 official female breast cancer age-stratified incidence & mortality (batch query)
 2. ClinicalTrials.gov API v2 location/country & design metadata for all 1,574 Phase III breast trials
 3. cBioPortal METABRIC sample table & MSK-CHORD 2024 breast sample + baseline tumor-site & diagnosis timelines
@@ -19,7 +19,7 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 RAW_DIR = BASE_DIR / "_WORK/01_raw_data"
-HDR = {"User-Agent": "Mozilla/5.0 (Academic Research Audit; study)"}
+HDR = {"User-Agent": "Mozilla/5.0 (Academic Research Audit; B10)"}
 
 
 def fetch_bytes(url: str, timeout: int = 45, retries: int = 3) -> bytes:

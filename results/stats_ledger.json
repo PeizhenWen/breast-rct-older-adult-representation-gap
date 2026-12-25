@@ -1,0 +1,361 @@
+{
+  "version": "final_reproducible_release",
+  "rounding_policy": "Single-pass Decimal ROUND_HALF_UP from full-precision unrounded floats",
+  "python_r_crosscheck_count": 41,
+  "python_r_crosscheck_all_pass": true,
+  "python_r_max_abs_diff": 0.0085,
+  "python_r_crosschecks": [
+    {
+      "metric": "eff_rhr_primary_19_est",
+      "python": 1.0564,
+      "r_4_5_3": 1.0564,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "eff_rhr_primary_19_lo",
+      "python": 0.9278,
+      "r_4_5_3": 0.9279,
+      "abs_diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "eff_rhr_primary_19_hi",
+      "python": 1.2027,
+      "r_4_5_3": 1.2026,
+      "abs_diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "eff_rhr_primary_19_p",
+      "python": 0.3863,
+      "r_4_5_3": 0.3862,
+      "abs_diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "eff_rhr_all21_est",
+      "python": 1.0445,
+      "r_4_5_3": 1.0445,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "eff_rhr_phase3_18_est",
+      "python": 1.0548,
+      "r_4_5_3": 1.0548,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "eff_hr_lt65_est",
+      "python": 0.5853,
+      "r_4_5_3": 0.5853,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "eff_hr_ge65_est",
+      "python": 0.616,
+      "r_4_5_3": 0.616,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_grade3plus_rr_est",
+      "python": 1.209,
+      "r_4_5_3": 1.209,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_grade3plus_rr_lo",
+      "python": 1.0979,
+      "r_4_5_3": 1.0979,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_grade3plus_rr_hi",
+      "python": 1.3312,
+      "r_4_5_3": 1.3313,
+      "abs_diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "tox_grade3plus_rd_pp",
+      "python": 10.5062,
+      "r_4_5_3": 10.5062,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_grade3plus_pdf_rr",
+      "python": 1.193,
+      "r_4_5_3": 1.1929,
+      "abs_diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "tox_grade3plus_p3_rr",
+      "python": 1.209,
+      "r_4_5_3": 1.209,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_grade3plus_did_rrr",
+      "python": 1.0602,
+      "r_4_5_3": 1.0602,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_sae_rr_est",
+      "python": 1.4646,
+      "r_4_5_3": 1.4646,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_sae_rr_lo",
+      "python": 1.2964,
+      "r_4_5_3": 1.2965,
+      "abs_diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "tox_sae_rr_hi",
+      "python": 1.6546,
+      "r_4_5_3": 1.6546,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_sae_rd_pp",
+      "python": 10.5626,
+      "r_4_5_3": 10.5711,
+      "abs_diff": 0.0085,
+      "pass": true
+    },
+    {
+      "metric": "tox_sae_pdf_rr",
+      "python": 1.5304,
+      "r_4_5_3": 1.5304,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_sae_p3_rr",
+      "python": 1.4622,
+      "r_4_5_3": 1.4622,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_sae_did_rrr",
+      "python": 1.1728,
+      "r_4_5_3": 1.1728,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_discontinuation_rr_est",
+      "python": 2.2025,
+      "r_4_5_3": 2.2025,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_discontinuation_rr_lo",
+      "python": 1.574,
+      "r_4_5_3": 1.574,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_discontinuation_rr_hi",
+      "python": 3.082,
+      "r_4_5_3": 3.0819,
+      "abs_diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "tox_discontinuation_rd_pp",
+      "python": 11.6319,
+      "r_4_5_3": 11.6339,
+      "abs_diff": 0.002,
+      "pass": true
+    },
+    {
+      "metric": "tox_discontinuation_pdf_rr",
+      "python": 1.9675,
+      "r_4_5_3": 1.9675,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_discontinuation_p3_rr",
+      "python": 2.2742,
+      "r_4_5_3": 2.2742,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "tox_discontinuation_did_rrr",
+      "python": 1.6251,
+      "r_4_5_3": 1.6251,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "fda_ge75_k11_pct",
+      "python": 5.2215,
+      "r_4_5_3": 5.2215,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "hi_fda_ppr_ge75",
+      "python": 0.2227,
+      "r_4_5_3": 0.2227,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "hi_fda_pmr_ge75",
+      "python": 0.1077,
+      "r_4_5_3": 0.1077,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "hi_fda_ppr_ge65",
+      "python": 0.4424,
+      "r_4_5_3": 0.4424,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "cox_scanb_ge76",
+      "python": 7.6135,
+      "r_4_5_3": 7.6135,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "cox_scanb_old70",
+      "python": 2.9513,
+      "r_4_5_3": 2.9513,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "cox_metabric_ge75",
+      "python": 3.2478,
+      "r_4_5_3": 3.2478,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "cox_metabric_old70",
+      "python": 1.5973,
+      "r_4_5_3": 1.5973,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "cox_msk_modal",
+      "python": 1.3986,
+      "r_4_5_3": 1.3986,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "cox_msk_implicit",
+      "python": 1.6738,
+      "r_4_5_3": 1.6738,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "msk_relax_tef_gain",
+      "python": 56.069,
+      "r_4_5_3": 56.069,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "msk_relax_delta_os24",
+      "python": -1.9759,
+      "r_4_5_3": -1.9759,
+      "abs_diff": 0.0,
+      "pass": true
+    }
+  ],
+  "fda_20plus1_summary": {
+    "total_pivotal_reviews": 21,
+    "phase3_reviews": 20,
+    "phase2_reviews": 1,
+    "phase2_trial": "HER2CLIMB",
+    "integer_ge75_pool_k": 11,
+    "integer_ge75_pool_events": 574,
+    "integer_ge75_pool_denom": 10993,
+    "integer_ge75_pool_pct_rhu1": "5.2",
+    "integer_ge75_phase3_only_k": 10,
+    "integer_ge75_phase3_only_events": 562,
+    "integer_ge75_phase3_only_denom": 10381,
+    "integer_ge75_phase3_only_pct_rhu1": "5.4",
+    "integer_ge75_metastatic_k": 10,
+    "integer_ge75_metastatic_pct_rhu1": "8.4",
+    "integer_ge75_early_k": 1,
+    "integer_ge75_early_pct_rhu1": "1.2",
+    "missing_ge75_eff_n": 18,
+    "missing_ge75_eff_pct_rhu1": "85.7",
+    "reported_ge75_eff_trials": [
+      "EMILIA",
+      "SOLAR-1",
+      "EMERALD"
+    ],
+    "missing_ge75_twoarm_g3_n": 21,
+    "high_income_fda_ppr_ge75_rhu2": "0.22",
+    "high_income_fda_pmr_ge75_rhu2": "0.11",
+    "primary_rhr_k19": "1.06",
+    "primary_rhr_k19_ci": [
+      "0.93",
+      "1.20"
+    ],
+    "phase3_only_rhr_k18": "1.05",
+    "phase3_only_rhr_k18_ci": [
+      "0.92",
+      "1.21"
+    ]
+  },
+  "single_pass_rhu_fixes_vs_v22": {
+    "wm_ecog_diff_pp": {
+      "unrounded": 12.251,
+      "rhu1": "12.3",
+      "v22_old": "+12.2"
+    },
+    "wm_broad5_diff_pp": {
+      "unrounded": 0.149,
+      "rhu1": "0.1"
+    },
+    "msk_prior_malig_ci": {
+      "unrounded": [
+        0.9346,
+        1.3353
+      ],
+      "rhu2": [
+        "0.93",
+        "1.34"
+      ],
+      "v22_old": "0.94-1.33"
+    },
+    "did_rd_grade3plus_pp": {
+      "unrounded": 5.8525,
+      "rhu1": "5.9",
+      "v22_old": "+5.8"
+    }
+  }
+}

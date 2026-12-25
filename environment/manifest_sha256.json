@@ -1,0 +1,74 @@
+{
+  "code/generate_all_figures.py": {
+    "bytes": 34726,
+    "sha256": "2e63e68e676e070f152bcd47cdf42cdd3f3736b063fad3fdf4a1019e43de3f81"
+  },
+  "code/run_master_analysis.py": {
+    "bytes": 131979,
+    "sha256": "a8a38e4eef01437d9650a5451052d61a81d90982fa2cf3656201936231847c17"
+  },
+  "code/run_r_crosscheck.R": {
+    "bytes": 18540,
+    "sha256": "0d168e6133edc5a1752cb80d7ce4d1a985b85fefd1f201f4d15ceebb31c6a68f"
+  },
+  "code/step0b_fetch_augmented_data.py": {
+    "bytes": 16257,
+    "sha256": "a067e07e46dbb6d7ce8dd8df628e4ee2a28474ac498b790c8d6fa2f98abccfda"
+  },
+  "code/step0c_download_and_index_fda_pdfs.py": {
+    "bytes": 6604,
+    "sha256": "4f07af8c13300147a4d7eb80d9a0b0982175348257980cc205e0801222f6d2c9"
+  },
+  "results/master_results.json": {
+    "bytes": 189164,
+    "sha256": "467969459eb91e5ef20001daa0941bec6d58b094625050719bfaff3700e77b94"
+  },
+  "results/pillar1_annual_its_2010_2025.csv": {
+    "bytes": 3284,
+    "sha256": "34512c6bd337be0717cff59c670ad7c948db0c6a41651fc1dbca662d74c8739f"
+  },
+  "results/pillar1_ctgov_its_2010_2025.csv": {
+    "bytes": 171675,
+    "sha256": "9ef8fb5045cdfb33daf7e0a32d75450355a650266442ba68ebb06c6d1ca18f60"
+  },
+  "results/pillar2_ctgov_cat65_trials.csv": {
+    "bytes": 4535,
+    "sha256": "955e01900b2831006c530ae9780ff1cf7ef2c35ff77674fdbfe0780e45fb1a77"
+  },
+  "results/pillar2_globocan_ppr_matrix.csv": {
+    "bytes": 4131,
+    "sha256": "13b68d4d381c4cdf7f1725b81cca05875e7988102cc25653b2a4a41823e55f1f"
+  },
+  "results/pillar3_fda_efficacy_trials.csv": {
+    "bytes": 11125,
+    "sha256": "0a84d147760773becdbfa499cb52fb996674c1c1bd38921953651975f90139ca"
+  },
+  "results/pillar3_fda_toxicity_trials.csv": {
+    "bytes": 8535,
+    "sha256": "203becb6f1eb342bd8d1d843b3784ba7ee8f4b1d82a7a062f3f17e223f63c380"
+  },
+  "results/pillar4_metabric_clean.csv": {
+    "bytes": 256293,
+    "sha256": "083561724adc80dc98cb57ae56765419f4066e50eb3a0bdeb05a442b3ad867ec"
+  },
+  "results/pillar4_mskchord_clean.csv": {
+    "bytes": 669864,
+    "sha256": "d26f8c9601c59dd456cb863559da9f924506b8ab7992179d291428968952c316"
+  },
+  "results/pillar4_relaxation_simulation.csv": {
+    "bytes": 1314,
+    "sha256": "c949ef6075d1509ed8908c567372426814ea679d460f6307f2b134da8269b152"
+  },
+  "results/pillar4_scanb_clean.csv": {
+    "bytes": 759220,
+    "sha256": "2eb9c6de7d3194e0338a5f94dfce226d9e48fd836f2eeed5379366ceec99735b"
+  },
+  "results/r_crosscheck_results.json": {
+    "bytes": 15131,
+    "sha256": "29245d4a0d7e11c8cce026258fb8b4b1d03f3744e5628f778d3674158c7c8f7d"
+  },
+  "results/stats_ledger.json": {
+    "bytes": 7777,
+    "sha256": "a2c60397abbb1ea06cd6e6f47973d6c31d9d9efb65c4b52a27d55f4d93d88c50"
+  }
+}

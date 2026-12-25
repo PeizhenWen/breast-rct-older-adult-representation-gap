@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Study — Independent R 4.5 Statistical Cross-Check & Competing-Risk / ITS Module
+# Article 11 (B10) — Independent R 4.5 Statistical Cross-Check & Competing-Risk / ITS Module
 # Computes:
 #   1. Segmented Interrupted Time Series (ITS, 2010-2025, pre- vs post-2017) with Newey-West HAC SEs
 #      (lmtest + sandwich) overall and stratified by Western+Multiregional vs Asia-Pacific
@@ -25,7 +25,7 @@ ver_dir  <- file.path(base_dir, "_WORK", "06_verification")
 
 # Save R session info lock
 sink(file.path(ver_dir, "r_session_info.txt"))
-cat("R Session Info for Study\n")
+cat("R Session Info for Article 11 (B10)\n")
 print(sessionInfo())
 sink()
 
@@ -44,16 +44,16 @@ fit_its <- function(df, ycol) {
   m <- lm(fml, data = df)
   nw <- coeftest(m, vcov = NeweyWest(m, lag = 2, prewhite = FALSE))
   list(
-    pre_slope_per_yr = round(unname(nw["t", "Estimate"]), 3),
-    pre_slope_se = round(unname(nw["t", "Std. Error"]), 3),
+    pre_slope_per_yr = unname(nw["t", "Estimate"]),
+    pre_slope_se = unname(nw["t", "Std. Error"]),
     pre_slope_p = unname(nw["t", "Pr(>|t|)"]),
-    level_change_2018 = round(unname(nw["post", "Estimate"]), 3),
-    level_change_se = round(unname(nw["post", "Std. Error"]), 3),
+    level_change_2018 = unname(nw["post", "Estimate"]),
+    level_change_se = unname(nw["post", "Std. Error"]),
     level_change_p = unname(nw["post", "Pr(>|t|)"]),
-    slope_change_per_yr = round(unname(nw["t_post", "Estimate"]), 3),
-    slope_change_se = round(unname(nw["t_post", "Std. Error"]), 3),
+    slope_change_per_yr = unname(nw["t_post", "Estimate"]),
+    slope_change_se = unname(nw["t_post", "Std. Error"]),
     slope_change_p = unname(nw["t_post", "Pr(>|t|)"]),
-    post_slope_per_yr = round(unname(nw["t", "Estimate"] + nw["t_post", "Estimate"]), 3)
+    post_slope_per_yr = unname(nw["t", "Estimate"] + nw["t_post", "Estimate"])
   )
 }
 
@@ -93,14 +93,14 @@ for (b in c("<65", "65–74", "≥75")) {
   k1 <- paste(b, "1")
   k2 <- paste(b, "2")
   aj_by_band[[b]] <- list(
-    bc_5yr_pct = round(unname(est_m[k1, "60"]) * 100, 2),
-    bc_5yr_ci = round(c(max(0, est_m[k1, "60"] - 1.96 * sqrt(var_m[k1, "60"])), min(1, est_m[k1, "60"] + 1.96 * sqrt(var_m[k1, "60"]))) * 100, 2),
-    other_5yr_pct = round(unname(est_m[k2, "60"]) * 100, 2),
-    other_5yr_ci = round(c(max(0, est_m[k2, "60"] - 1.96 * sqrt(var_m[k2, "60"])), min(1, est_m[k2, "60"] + 1.96 * sqrt(var_m[k2, "60"]))) * 100, 2),
-    bc_10yr_pct = round(unname(est_m[k1, "120"]) * 100, 2),
-    bc_10yr_ci = round(c(max(0, est_m[k1, "120"] - 1.96 * sqrt(var_m[k1, "120"])), min(1, est_m[k1, "120"] + 1.96 * sqrt(var_m[k1, "120"]))) * 100, 2),
-    other_10yr_pct = round(unname(est_m[k2, "120"]) * 100, 2),
-    other_10yr_ci = round(c(max(0, est_m[k2, "120"] - 1.96 * sqrt(var_m[k2, "120"])), min(1, est_m[k2, "120"] + 1.96 * sqrt(var_m[k2, "120"]))) * 100, 2)
+    bc_5yr_pct = unname(est_m[k1, "60"]) * 100,
+    bc_5yr_ci = c(max(0, est_m[k1, "60"] - 1.96 * sqrt(var_m[k1, "60"])), min(1, est_m[k1, "60"] + 1.96 * sqrt(var_m[k1, "60"]))) * 100,
+    other_5yr_pct = unname(est_m[k2, "60"]) * 100,
+    other_5yr_ci = c(max(0, est_m[k2, "60"] - 1.96 * sqrt(var_m[k2, "60"])), min(1, est_m[k2, "60"] + 1.96 * sqrt(var_m[k2, "60"]))) * 100,
+    bc_10yr_pct = unname(est_m[k1, "120"]) * 100,
+    bc_10yr_ci = c(max(0, est_m[k1, "120"] - 1.96 * sqrt(var_m[k1, "120"])), min(1, est_m[k1, "120"] + 1.96 * sqrt(var_m[k1, "120"]))) * 100,
+    other_10yr_pct = unname(est_m[k2, "120"]) * 100,
+    other_10yr_ci = c(max(0, est_m[k2, "120"] - 1.96 * sqrt(var_m[k2, "120"])), min(1, est_m[k2, "120"] + 1.96 * sqrt(var_m[k2, "120"]))) * 100
   )
 }
 gray_p_bc <- unname(ci_band$Tests["1", "pv"])
@@ -117,10 +117,10 @@ for (g in c("Age 65-70 (Eligible)", "Age >70 (Excluded)")) {
   k1 <- paste(g, "1")
   k2 <- paste(g, "2")
   aj_old_elig[[g]] <- list(
-    bc_5yr_pct = round(unname(tp_old$est[k1, "60"]) * 100, 2),
-    other_5yr_pct = round(unname(tp_old$est[k2, "60"]) * 100, 2),
-    bc_10yr_pct = round(unname(tp_old$est[k1, "120"]) * 100, 2),
-    other_10yr_pct = round(unname(tp_old$est[k2, "120"]) * 100, 2)
+    bc_5yr_pct = unname(tp_old$est[k1, "60"]) * 100,
+    other_5yr_pct = unname(tp_old$est[k2, "60"]) * 100,
+    bc_10yr_pct = unname(tp_old$est[k1, "120"]) * 100,
+    other_10yr_pct = unname(tp_old$est[k2, "120"]) * 100
   )
 }
 
@@ -138,7 +138,7 @@ fg_other <- crr(ftime = mb$OS_MONTHS, fstatus = mb$cr_status, cov1 = X_all, fail
 ext_fg <- function(fit, var) {
   s <- summary(fit)$coef[var, ]
   ci <- summary(fit)$conf.int[var, ]
-  list(shr = round(unname(s["exp(coef)"]), 3), ci_lo = round(unname(ci["2.5%"]), 3), ci_hi = round(unname(ci["97.5%"]), 3), p = unname(s["p-value"]))
+  list(shr = unname(s["exp(coef)"]), ci_lo = unname(ci["2.5%"]), ci_hi = unname(ci["97.5%"]), p = unname(s["p-value"]))
 }
 
 # Fine-Gray in METABRIC older women (>=65 yr) for Age >70 vs 65-70 (relaxation trade-off!)
@@ -180,8 +180,122 @@ zph_doms <- cox.zph(cox_mc_doms)$table
 ext_cox <- function(fit, var) {
   s <- summary(fit)$coefficients[var, ]
   ci <- summary(fit)$conf.int[var, ]
-  list(hr = round(unname(s["exp(coef)"]), 3), ci_lo = round(unname(ci["lower .95"]), 3), ci_hi = round(unname(ci["upper .95"]), 3), p = unname(s["Pr(>|z|)"]))
+  list(hr = unname(s["exp(coef)"]), ci_lo = unname(ci["lower .95"]), ci_hi = unname(ci["upper .95"]), p = unname(s["Pr(>|z|)"]))
 }
+
+# =============================================================================
+# 4. INDEPENDENT R 4.5.3 EXACT REML + HKSJ META-ANALYSIS CROSS-CHECK
+# =============================================================================
+reml_hksj_r <- function(yi, vi, exp_scale = TRUE) {
+  k <- length(yi)
+  df <- k - 1
+  w_fe <- 1 / vi
+  mu_fe <- sum(w_fe * yi) / sum(w_fe)
+  Q <- sum(w_fe * (yi - mu_fe)^2)
+  neg_reml <- function(tau2) {
+    w <- 1 / (vi + tau2)
+    sw <- sum(w)
+    mu <- sum(w * yi) / sw
+    0.5 * (sum(log(vi + tau2)) + log(sw) + sum(w * (yi - mu)^2))
+  }
+  opt <- optimize(neg_reml, interval = c(0, 10), tol = 1e-12)
+  tau2 <- if (neg_reml(0) <= opt$objective) 0 else max(0, opt$minimum)
+  w_re <- 1 / (vi + tau2)
+  sw_re <- sum(w_re)
+  mu_re <- sum(w_re * yi) / sw_re
+  q_hk <- sum(w_re * (yi - mu_re)^2) / df
+  se_hksj <- sqrt(max(1.0, q_hk) / sw_re)
+  t_crit <- qt(0.975, df)
+  ci_lo <- mu_re - t_crit * se_hksj
+  ci_hi <- mu_re + t_crit * se_hksj
+  p_hksj <- 2 * (1 - pt(abs(mu_re / se_hksj), df))
+  s2_typ <- (k - 1) * sum(w_fe) / (sum(w_fe)^2 - sum(w_fe^2))
+  I2 <- if ((tau2 + s2_typ) > 0) tau2 / (tau2 + s2_typ) * 100 else 0
+  if (exp_scale) {
+    list(k = k, est = exp(mu_re), ci_lo = exp(ci_lo), ci_hi = exp(ci_hi), p_hksj = p_hksj, tau2 = tau2, I2_pct = I2)
+  } else {
+    list(k = k, est = mu_re, ci_lo = ci_lo, ci_hi = ci_hi, p_hksj = p_hksj, tau2 = tau2, I2_pct = I2)
+  }
+}
+
+eff_df <- read.csv(file.path(res_dir, "pillar3_fda_efficacy_trials.csv"), stringsAsFactors = FALSE)
+eff65  <- eff_df[eff_df$cutoff == 65, ]
+eff65_p3 <- eff65[eff65$phase == "Phase III", ]
+
+r_meta_eff <- list(
+  primary_19 = reml_hksj_r(eff65$log_rhr, eff65$var_rhr, TRUE),
+  all_21 = reml_hksj_r(eff_df$log_rhr, eff_df$var_rhr, TRUE),
+  phase3_only_18 = reml_hksj_r(eff65_p3$log_rhr, eff65_p3$var_rhr, TRUE),
+  hr_lt65_19 = reml_hksj_r(eff65$log_hr_lt65, eff65$var_hr_lt65, TRUE),
+  hr_ge65_19 = reml_hksj_r(eff65$log_hr_ge65, eff65$var_hr_ge65, TRUE)
+)
+
+tox_df <- read.csv(file.path(res_dir, "pillar3_fda_toxicity_trials.csv"), stringsAsFactors = FALSE)
+r_meta_tox <- list()
+r_meta_did <- list()
+for (ep in c("grade3plus", "sae", "discontinuation")) {
+  sub <- tox_df[tox_df$endpoint == ep, ]
+  sub_pdf <- sub[sub$in_pdf == "True" | sub$in_pdf == TRUE, ]
+  sub_p3  <- sub[sub$trial != "HER2CLIMB", ]
+  r_meta_tox[[ep]] <- list(
+    primary_rr = reml_hksj_r(sub$log_rr, sub$var_rr, TRUE),
+    primary_rd_pp = lapply(reml_hksj_r(sub$rd, sub$var_rd, FALSE), function(x) x),
+    pdf_only_rr = reml_hksj_r(sub_pdf$log_rr, sub_pdf$var_rr, TRUE),
+    phase3_only_rr = reml_hksj_r(sub_p3$log_rr, sub_p3$var_rr, TRUE)
+  )
+  r_meta_tox[[ep]]$primary_rd_pp$est_pp <- r_meta_tox[[ep]]$primary_rd_pp$est * 100
+  r_meta_tox[[ep]]$primary_rd_pp$ci_lo_pp <- r_meta_tox[[ep]]$primary_rd_pp$ci_lo * 100
+  r_meta_tox[[ep]]$primary_rd_pp$ci_hi_pp <- r_meta_tox[[ep]]$primary_rd_pp$ci_hi * 100
+  sub_c <- sub[!is.na(sub$log_rrr), ]
+  if (nrow(sub_c) >= 2) {
+    r_meta_did[[ep]] <- reml_hksj_r(sub_c$log_rrr, sub_c$var_rrr, TRUE)
+  }
+}
+
+# =============================================================================
+# 5. INDEPENDENT R 4.5.3 GLOBOCAN PPR/PMR & MSK-CHORD KM 24-MO RELAXATION CHECK
+# =============================================================================
+glob_raw <- fromJSON(file.path(base_dir, "_WORK/01_raw_data/validation/globocan_2024_breast_age_strata.json"), simplifyVector = FALSE)
+hi_pop <- Filter(function(p) p$label == "High income", glob_raw$populations)[[1]]
+hi_inc75 <- hi_pop$incidence$shares$ge75_pct
+hi_mort75 <- hi_pop$mortality$shares$ge75_pct
+hi_inc65 <- hi_pop$incidence$shares$ge65_pct
+hi_mort65 <- hi_pop$mortality$shares$ge65_pct
+
+fda75_sub <- eff_df[eff_df$ge75_in_primary_pool == "True" | eff_df$ge75_in_primary_pool == TRUE, ]
+fda75_pct_r <- sum(fda75_sub$n_ge75) / sum(fda75_sub$ge75_denom) * 100
+fda65_pct_r <- sum(eff_df$n_ge65) / sum(eff_df$n_total) * 100
+
+r_globocan_check <- list(
+  fda75_k = nrow(fda75_sub),
+  fda75_events = sum(fda75_sub$n_ge75),
+  fda75_denom = sum(fda75_sub$ge75_denom),
+  fda75_pct = fda75_pct_r,
+  hi_inc75_pct = hi_inc75,
+  hi_mort75_pct = hi_mort75,
+  hi_fda_ppr_ge75 = fda75_pct_r / hi_inc75,
+  hi_fda_pmr_ge75 = fda75_pct_r / hi_mort75,
+  hi_fda_ppr_ge65 = fda65_pct_r / hi_inc65,
+  hi_fda_pmr_ge65 = fda65_pct_r / hi_mort65
+)
+
+km_at_24 <- function(df_sub) {
+  sf <- survfit(Surv(OS_MONTHS, os_event) ~ 1, data = df_sub)
+  s <- summary(sf, times = 24.0, extend = TRUE)$surv
+  unname(s) * 100
+}
+mc_old$b_base <- !(mc_old$inelig_modal_age70 == "True" | mc_old$inelig_modal_age70 == TRUE)
+mc_old$b_mod  <- !((mc_old$excl_ecog2_0d == "True" | mc_old$excl_ecog2_0d == TRUE) | (mc_old$excl_cns_0d == "True" | mc_old$excl_cns_0d == TRUE))
+r_msk_relax_check <- list(
+  base_n = sum(mc_old$b_base),
+  base_tef_pct = mean(mc_old$b_base) * 100,
+  mod_n = sum(mc_old$b_mod),
+  mod_tef_pct = mean(mc_old$b_mod) * 100,
+  tef_gain_pp = (mean(mc_old$b_mod) - mean(mc_old$b_base)) * 100,
+  base_os24_pct = km_at_24(mc_old[mc_old$b_base, ]),
+  mod_os24_pct = km_at_24(mc_old[mc_old$b_mod, ]),
+  delta_os24_pp = km_at_24(mc_old[mc_old$b_mod, ]) - km_at_24(mc_old[mc_old$b_base, ])
+)
 
 out <- list(
   its_newey_west = its_results,
@@ -213,16 +327,21 @@ out <- list(
     hr_pos = unname(zph_doms["hr_pos", "p"]),
     her2_pos = unname(zph_doms["her2_pos", "p"]),
     global = unname(zph_doms["GLOBAL", "p"])
-  )
+  ),
+  r_meta_efficacy_crosscheck = r_meta_eff,
+  r_meta_toxicity_crosscheck = r_meta_tox,
+  r_meta_did_crosscheck = r_meta_did,
+  r_globocan_ppr_crosscheck = r_globocan_check,
+  r_msk_relax_km_crosscheck = r_msk_relax_check
 )
 
-write_json(out, file.path(res_dir, "r_crosscheck_results.json"), auto_unbox = TRUE, pretty = TRUE)
+write_json(out, file.path(res_dir, "r_crosscheck_results.json"), auto_unbox = TRUE, pretty = TRUE, digits = NA)
 
 master_path <- file.path(res_dir, "master_results.json")
 if (file.exists(master_path)) {
   master_obj <- fromJSON(master_path, simplifyVector = FALSE)
   master_obj$r_crosscheck <- out
-  write_json(master_obj, master_path, auto_unbox = TRUE, pretty = TRUE, null = "null")
+  write_json(master_obj, master_path, auto_unbox = TRUE, pretty = TRUE, null = "null", digits = NA)
   cat("Merged r_crosscheck into master_results.json\n")
 }
 

@@ -16,7 +16,7 @@ PDF_DIR = BASE_DIR / "_WORK/01_raw_data/fda_reviews"
 TXT_DIR = BASE_DIR / "_WORK/01_raw_data/fda_reviews_txt"
 PDF_DIR.mkdir(parents=True, exist_ok=True)
 TXT_DIR.mkdir(parents=True, exist_ok=True)
-HDR = {"User-Agent": "Mozilla/5.0 (Academic Research Audit; study)"}
+HDR = {"User-Agent": "Mozilla/5.0 (Academic Research Audit; B10)"}
 
 # Official FDA Drugs@FDA Breast Cancer Review PDFs (checked against Drugs@FDA openFDA API)
 FDA_PDFS = [

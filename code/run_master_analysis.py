@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Study — Master 4-Pillar Statistical Analysis Pipeline
+Article 11 (B10) — Master 4-Pillar Statistical Analysis Pipeline
 
 Pillars:
   1. ClinicalTrials.gov v2 Phase III Breast Cancer Audit (N=1,574; ITS 2010–2025, n=919)
@@ -80,7 +80,7 @@ def reml_meta(yi: np.ndarray, vi: np.ndarray) -> dict:
         mu = np.sum(w * yi) / sw
         return 0.5 * (np.sum(np.log(vi + tau2)) + np.log(sw) + np.sum(w * (yi - mu) ** 2))
 
-    opt = optimize.minimize_scalar(neg_reml_ll, bounds=(0.0, 10.0), method="bounded")
+    opt = optimize.minimize_scalar(neg_reml_ll, bounds=(0.0, 10.0), method="bounded", options={"xatol": 1e-12})
     tau2_reml = float(max(0.0, opt.x))
     if neg_reml_ll(0.0) <= neg_reml_ll(tau2_reml):
         tau2_reml = 0.0
@@ -250,30 +250,36 @@ def km_percent_at(times: np.ndarray, events: np.ndarray, tstar: float = 24.0) ->
 
 def apply_verified_ge75(trials: list[dict]) -> list[dict]:
     """Keep ≥75 enrollment in the primary pool only when the archived FDA review
-    gives an all-randomized integer count. Arm-specific percentages are not
-    extrapolated across the randomized denominator.
+    gives an all-randomized integer count (including exact sums of 75–84 and ≥85
+    bands). Arm-specific percentages are never extrapolated across randomized
+    denominators. Also annotates clinical trial phase (20 Phase III + 1 pivotal
+    randomized Phase II, HER2CLIMB) and verbatim ≥75 efficacy subgroup HRs.
     """
     integer_itt = {
-        "PALOMA-2": (67, 666),
-        "PALOMA-3": (33, 521),
-        "MONALEESA-3": (100, 726),
-        "APHINITY": (56, 4804),
-        "INAVO120": (12, 325),
-        "HER2CLIMB": (12, 480),
-        "EMILIA": (25, 991),
-        "EMERALD": (86, 478),
+        "EMILIA": (25, 991),         # KADCYLA_EMILIA_MedR.pdf p.69 (n=25 of 991)
+        "PALOMA-3": (33, 521),       # IBRANCE_PALOMA3_s002.pdf p.124 Table 11 (27+6=33/521)
+        "PALOMA-2": (67, 666),       # IBRANCE_PALOMA2_s004.pdf p.125 Table 11 (48+19=67/666)
+        "MONARCH 2": (71, 669),      # VERZENIO_M2_Multi.pdf p.141 ITT demographics (66 [75-84] + 5 [>=85] = 71/669)
+        "APHINITY": (56, 4804),      # PERJETA_APHINITY_s118.pdf p.107 Table 12 & p.167 (30+26=56/4,804)
+        "MONARCH 3": (62, 493),      # VERZENIO_M3_Multi.pdf p.64 ITT demographics (55 [75-84] + 7 [>=85] = 62/493)
+        "MONALEESA-3": (100, 726),   # KISQALI_M3_M7_s001.pdf p.122 Table 7-16 (65+35=100/726)
+        "HER2CLIMB": (12, 612),      # TUKYSA_HER2CLIMB.pdf p.129 & p.204 all-randomized ITT (8+4=12/612; primary PFS subset n=480)
+        "EMERALD": (86, 478),        # ORSERDU_EMERALD.pdf p.129 Table 18 (40+46=86/478)
+        "CAPItello-291": (50, 708),  # TRUQAP_CAPItello291.pdf p.101 FAS demographics (24+26=50/708)
+        "INAVO120": (12, 325),       # ITOVEBI_INAVO120.pdf p.105 Table 19 (6+6=12/325)
     }
     stated_percent_itt = {
-        "SOPHIA": (4.0, 536, "FDA review: approximately 4% of 536 randomized patients were aged 75 years or older"),
-        "CAPItello-291": (7.1, 708, "FDA review: 7.1% of enrolled patients were aged 75 years or older"),
+        "SOPHIA": (4.0, 536, "FDA review p.122: approximately 4% of 536 randomized patients were aged 75 years or older"),
     }
     experimental_only = {
-        "BOLERO-2": "15% refers to AFINITOR-treated patients, not all 724 randomized participants",
+        "BOLERO-2": "15% refers to AFINITOR-treated patients (N=485), not all 724 randomized participants",
+        "MONALEESA-2": "35 of 334 (11%) ribociclib-arm patients (M2 p.165 / M3 p.23), not all 668 randomized participants",
         "SOLAR-1": "34 of 284 alpelisib plus fulvestrant recipients; not applied to the 341-patient efficacy population",
         "TROPION-Breast01": "5% of 365 patients randomized to datopotamab deruxtecan, not 5% of 732",
     }
     for t in trials:
         name = t["trial"]
+        t["phase"] = "Phase II" if name == "HER2CLIMB" else "Phase III"
         t["pct_ge75_legacy"] = t.get("pct_ge75")
         if name == "EMILIA":
             t["reports_ge75_eff"] = True
@@ -284,16 +290,39 @@ def apply_verified_ge75(trials: list[dict]) -> list[dict]:
             t["lo_ge75_os"] = 0.94
             t["hi_ge75_os"] = 12.65
             t["ge75_eff_note"] = (
-                "FDA medical review, exploratory and not prespecified (n=25). "
+                "FDA medical review p.69, exploratory and not prespecified (n=25). "
                 "Reported as a within-subgroup treatment hazard ratio and not entered in the primary ≥65 ratio of hazard ratios."
+            )
+        elif name == "EMERALD":
+            t["reports_ge75_eff"] = True
+            t["hr_ge75"] = 0.767
+            t["lo_ge75"] = 0.439
+            t["hi_ge75"] = 1.330
+            t["hr_lt75"] = 0.642
+            t["lo_lt75"] = 0.498
+            t["hi_lt75"] = 0.826
+            t["biomarker_hr_ge75"] = 0.514
+            t["biomarker_lo_ge75"] = 0.193
+            t["biomarker_hi_ge75"] = 1.273
+            t["ge75_eff_note"] = (
+                "FDA Multi-Disciplinary Review Table 37 (p.159): exploratory ITT PFS HR 0.767 (0.439–1.330; n=86) "
+                "vs <75 HR 0.642 (0.498–0.826); ESR1-mut ≥75 HR 0.514 (0.193–1.273)."
             )
         if name in integer_itt:
             n, d = integer_itt[name]
             t["n_ge75"] = int(n)
             t["ge75_denom"] = int(d)
-            t["pct_ge75"] = round(100.0 * n / d, 2)
+            t["pct_ge75"] = round(100.0 * n / d, 4)
             t["ge75_population"] = "randomized_integer"
             t["ge75_in_primary_pool"] = True
+            if name == "MONARCH 2":
+                t["ge75_note"] = "VERZENIO_M2_Multi.pdf p.141 ITT demographics (66 [75–84] + 5 [≥85] = 71/669); FDA Table 43 efficacy adsl.xpt has N=713."
+            elif name == "MONARCH 3":
+                t["ge75_note"] = "VERZENIO_M3_Multi.pdf p.64 ITT demographics (55 [75–84] + 7 [≥85] = 62/493)."
+            elif name == "HER2CLIMB":
+                t["ge75_note"] = "TUKYSA_HER2CLIMB.pdf p.129 & p.204 all-randomized ITT (12/612; 8 active + 4 control); primary PFS efficacy subset is N=480."
+            elif name == "CAPItello-291":
+                t["ge75_note"] = "TRUQAP_CAPItello291.pdf p.101 FAS demographics (24 active + 26 control = 50/708)."
         elif name in stated_percent_itt:
             pct, d, note = stated_percent_itt[name]
             t["n_ge75"] = int(round(d * pct / 100.0))
@@ -530,19 +559,19 @@ def run_pillar1() -> tuple[dict, pd.DataFrame]:
             tab = [[c1, len(post) - c1], [c0, len(pre) - c0]]
             _, pval = stats.fisher_exact(tab)
             entry["metrics"][m] = {
-                "pre_n": c0, "pre_pct": round(p0, 2),
-                "post_n": c1, "post_pct": round(p1, 2),
-                "diff_pp": round(p1 - p0, 2),
+                "pre_n": c0, "pre_pct": float(p0),
+                "post_n": c1, "post_pct": float(p1),
+                "diff_pp": float(p1 - p0),
                 "fisher_p": float(pval),
             }
         # Mean implicit score (Mann-Whitney U)
         u_stat, u_p = stats.mannwhitneyu(pre["implicit_score"], post["implicit_score"], alternative="two-sided")
         entry["mean_implicit_score"] = {
-            "pre_mean": round(float(pre["implicit_score"].mean()), 3),
-            "pre_sd": round(float(pre["implicit_score"].std()), 3),
-            "post_mean": round(float(post["implicit_score"].mean()), 3),
-            "post_sd": round(float(post["implicit_score"].std()), 3),
-            "diff": round(float(post["implicit_score"].mean() - pre["implicit_score"].mean()), 3),
+            "pre_mean": float(pre["implicit_score"].mean()),
+            "pre_sd": float(pre["implicit_score"].std()),
+            "post_mean": float(post["implicit_score"].mean()),
+            "post_sd": float(post["implicit_score"].std()),
+            "diff": float(post["implicit_score"].mean() - pre["implicit_score"].mean()),
             "mwu_p": float(u_p),
         }
         era_summary[grp_name] = entry
@@ -568,17 +597,17 @@ def run_pillar1() -> tuple[dict, pd.DataFrame]:
         fit = smf.logit(fml, data=ct_reg).fit(disp=False)
         ci = fit.conf_int()
         mv_models[outcome] = {
-            "post_2017_aOR": round(float(math.exp(fit.params["post_2017"])), 3),
-            "post_2017_ci_lo": round(float(math.exp(ci.loc["post_2017", 0])), 3),
-            "post_2017_ci_hi": round(float(math.exp(ci.loc["post_2017", 1])), 3),
+            "post_2017_aOR": float(math.exp(fit.params["post_2017"])),
+            "post_2017_ci_lo": float(math.exp(ci.loc["post_2017", 0])),
+            "post_2017_ci_hi": float(math.exp(ci.loc["post_2017", 1])),
             "post_2017_p": float(fit.pvalues["post_2017"]),
-            "asia_vs_multi_aOR": round(float(math.exp(fit.params["C(reg_cat, Treatment('Multiregional'))[T.Asia-Pacific]"])), 3),
+            "asia_vs_multi_aOR": float(math.exp(fit.params["C(reg_cat, Treatment('Multiregional'))[T.Asia-Pacific]"])),
             "asia_vs_multi_p": float(fit.pvalues["C(reg_cat, Treatment('Multiregional'))[T.Asia-Pacific]"]),
-            "industry_aOR": round(float(math.exp(fit.params["is_industry[T.True]"])), 3),
+            "industry_aOR": float(math.exp(fit.params["is_industry[T.True]"])),
             "industry_p": float(fit.pvalues["is_industry[T.True]"]),
         }
 
-    # Annual time series table (2010–2025) for plotting & R ITS
+    # Annual time series table (2010–2025) for plotting & R ITS (full precision — zero intermediate rounding)
     annual_rows = []
     for yr in range(2010, 2026):
         s_all = ct_its[ct_its["start_year"] == yr]
@@ -589,17 +618,17 @@ def run_pillar1() -> tuple[dict, pd.DataFrame]:
             "n_all": int(len(s_all)),
             "n_wm": int(len(s_wm)),
             "n_ap": int(len(s_ap)),
-            "all_age_cap_pct": round(float(s_all["age_cap_85"].mean() * 100), 2) if len(s_all) else np.nan,
-            "wm_age_cap_pct": round(float(s_wm["age_cap_85"].mean() * 100), 2) if len(s_wm) else np.nan,
-            "ap_age_cap_pct": round(float(s_ap["age_cap_85"].mean() * 100), 2) if len(s_ap) else np.nan,
-            "all_ecog_pct": round(float(s_all["ecog_strict"].mean() * 100), 2) if len(s_all) else np.nan,
-            "wm_ecog_pct": round(float(s_wm["ecog_strict"].mean() * 100), 2) if len(s_wm) else np.nan,
-            "wm_cns_pct": round(float(s_wm["cns_brain"].mean() * 100), 2) if len(s_wm) else np.nan,
-            "wm_pulm_pct": round(float(s_wm["pulmonary_ild"].mean() * 100), 2) if len(s_wm) else np.nan,
-            "wm_broad5_pct": round(float(s_wm["broad_implicit_5plus"].mean() * 100), 2) if len(s_wm) else np.nan,
-            "wm_mean_imp": round(float(s_wm["implicit_score"].mean()), 3) if len(s_wm) else np.nan,
-            "all_mean_imp": round(float(s_all["implicit_score"].mean()), 3) if len(s_all) else np.nan,
-            "ap_share_pct": round(float(len(s_ap) / len(s_all) * 100), 2) if len(s_all) else np.nan,
+            "all_age_cap_pct": float(s_all["age_cap_85"].mean() * 100) if len(s_all) else np.nan,
+            "wm_age_cap_pct": float(s_wm["age_cap_85"].mean() * 100) if len(s_wm) else np.nan,
+            "ap_age_cap_pct": float(s_ap["age_cap_85"].mean() * 100) if len(s_ap) else np.nan,
+            "all_ecog_pct": float(s_all["ecog_strict"].mean() * 100) if len(s_all) else np.nan,
+            "wm_ecog_pct": float(s_wm["ecog_strict"].mean() * 100) if len(s_wm) else np.nan,
+            "wm_cns_pct": float(s_wm["cns_brain"].mean() * 100) if len(s_wm) else np.nan,
+            "wm_pulm_pct": float(s_wm["pulmonary_ild"].mean() * 100) if len(s_wm) else np.nan,
+            "wm_broad5_pct": float(s_wm["broad_implicit_5plus"].mean() * 100) if len(s_wm) else np.nan,
+            "wm_mean_imp": float(s_wm["implicit_score"].mean()) if len(s_wm) else np.nan,
+            "all_mean_imp": float(s_all["implicit_score"].mean()) if len(s_all) else np.nan,
+            "ap_share_pct": float(len(s_ap) / len(s_all) * 100) if len(s_all) else np.nan,
         })
     pd.DataFrame(annual_rows).to_csv(RES_DIR / "pillar1_annual_its_2010_2025.csv", index=False)
 
@@ -609,46 +638,46 @@ def run_pillar1() -> tuple[dict, pd.DataFrame]:
         "n_with_results": int(ct["hasResults"].sum()),
         "n_randomized": int(ct["is_randomized"].sum()),
         "n_industry": int(ct["is_industry"].sum()),
-        "pct_industry": round(float(ct["is_industry"].mean() * 100), 2),
+        "pct_industry": float(ct["is_industry"].mean() * 100),
         "total_enrollment_sum": int(ct["enrollment"].fillna(0).sum()),
         "median_enrollment": int(ct["enrollment"].median()),
         "iqr_enrollment": [int(ct["enrollment"].quantile(0.25)), int(ct["enrollment"].quantile(0.75))],
         "any_struct_max_age_n": int(ct["any_struct_max_age"].sum()),
         "placeholder_max_age_gt85_n": int(ct["placeholder_max_age"].sum()),
         "age_cap_85_n": int(ct["age_cap_85"].sum()),
-        "age_cap_85_pct": round(float(ct["age_cap_85"].mean() * 100), 2),
+        "age_cap_85_pct": float(ct["age_cap_85"].mean() * 100),
         "age_cap_75_n": int(ct["age_cap_75"].sum()),
-        "age_cap_75_pct": round(float(ct["age_cap_75"].mean() * 100), 2),
+        "age_cap_75_pct": float(ct["age_cap_75"].mean() * 100),
         "age_cap_70_n": int(ct["age_cap_70"].sum()),
-        "age_cap_70_pct": round(float(ct["age_cap_70"].mean() * 100), 2),
+        "age_cap_70_pct": float(ct["age_cap_70"].mean() * 100),
         "age_cap_65_n": int(ct["age_cap_65"].sum()),
-        "age_cap_65_pct": round(float(ct["age_cap_65"].mean() * 100), 2),
+        "age_cap_65_pct": float(ct["age_cap_65"].mean() * 100),
         "geriatric_focused_ge65_n": int(ct["geriatric_focused"].sum()),
-        "geriatric_focused_ge65_pct": round(float(ct["geriatric_focused"].mean() * 100), 2),
+        "geriatric_focused_ge65_pct": float(ct["geriatric_focused"].mean() * 100),
         "male_excluded_n": int(ct["male_excluded"].sum()),
-        "male_excluded_pct": round(float(ct["male_excluded"].mean() * 100), 2),
+        "male_excluded_pct": float(ct["male_excluded"].mean() * 100),
         "ecog_strict_n": int(ct["ecog_strict"].sum()),
-        "ecog_strict_pct": round(float(ct["ecog_strict"].mean() * 100), 2),
+        "ecog_strict_pct": float(ct["ecog_strict"].mean() * 100),
         "renal_n": int(ct["renal"].sum()),
-        "renal_pct": round(float(ct["renal"].mean() * 100), 2),
+        "renal_pct": float(ct["renal"].mean() * 100),
         "hepatic_n": int(ct["hepatic"].sum()),
-        "hepatic_pct": round(float(ct["hepatic"].mean() * 100), 2),
+        "hepatic_pct": float(ct["hepatic"].mean() * 100),
         "cardiac_n": int(ct["cardiac"].sum()),
-        "cardiac_pct": round(float(ct["cardiac"].mean() * 100), 2),
+        "cardiac_pct": float(ct["cardiac"].mean() * 100),
         "cns_brain_n": int(ct["cns_brain"].sum()),
-        "cns_brain_pct": round(float(ct["cns_brain"].mean() * 100), 2),
+        "cns_brain_pct": float(ct["cns_brain"].mean() * 100),
         "prior_malig_n": int(ct["prior_malig"].sum()),
-        "prior_malig_pct": round(float(ct["prior_malig"].mean() * 100), 2),
+        "prior_malig_pct": float(ct["prior_malig"].mean() * 100),
         "hematologic_n": int(ct["hematologic"].sum()),
-        "hematologic_pct": round(float(ct["hematologic"].mean() * 100), 2),
+        "hematologic_pct": float(ct["hematologic"].mean() * 100),
         "pulmonary_ild_n": int(ct["pulmonary_ild"].sum()),
-        "pulmonary_ild_pct": round(float(ct["pulmonary_ild"].mean() * 100), 2),
+        "pulmonary_ild_pct": float(ct["pulmonary_ild"].mean() * 100),
         "infection_hiv_hbv_n": int(ct["infection_hiv_hbv"].sum()),
-        "infection_hiv_hbv_pct": round(float(ct["infection_hiv_hbv"].mean() * 100), 2),
+        "infection_hiv_hbv_pct": float(ct["infection_hiv_hbv"].mean() * 100),
         "life_expectancy_n": int(ct["life_expectancy"].sum()),
-        "life_expectancy_pct": round(float(ct["life_expectancy"].mean() * 100), 2),
+        "life_expectancy_pct": float(ct["life_expectancy"].mean() * 100),
         "diabetes_hba1c_n": int(ct["diabetes_hba1c"].sum()),
-        "diabetes_hba1c_pct": round(float(ct["diabetes_hba1c"].mean() * 100), 2),
+        "diabetes_hba1c_pct": float(ct["diabetes_hba1c"].mean() * 100),
         "region_counts": {k: int(v) for k, v in ct["region"].value_counts().items()},
         "region_site_presence_n": {
             "North America": int(ct["has_na"].sum()),
@@ -832,7 +861,7 @@ def get_fda_verbatim_trials() -> tuple[list[dict], list[dict]]:
         # 20. ExteNET (NERLYNX_ExteNET_Multi.pdf p.104, p.129-130 — uses age 60 cutoff for efficacy; >=65 safety in USPI & p.130!)
         {"trial": "ExteNET", "drug": "Neratinib", "drug_class": "HER2-Targeted & PARPi", "year": 2017, "setting": "Early", "endpoint": "iDFS",
          "pdf": "NERLYNX_ExteNET_Multi.pdf", "eff_page": 104, "cutoff": 60,
-         "n_total": 2840, "n_lt65": 2496, "n_ge65": 344, "pct_ge65": 12.2, "pct_ge75": 1.8,
+         "n_total": 2840, "n_lt65": 2496, "n_ge65": 344, "pct_ge65": 344 / 2840 * 100.0, "pct_ge75": 1.8,
          "hr_lt65": iv_combine([(0.43, 0.14, 1.17), (0.71, 0.44, 1.15), (0.53, 0.29, 0.94)])[0],
          "lo_lt65": iv_combine([(0.43, 0.14, 1.17), (0.71, 0.44, 1.15), (0.53, 0.29, 0.94)])[1],
          "hi_lt65": iv_combine([(0.43, 0.14, 1.17), (0.71, 0.44, 1.15), (0.53, 0.29, 0.94)])[2],
@@ -944,9 +973,9 @@ def run_pillar3() -> dict:
         row["log_hr_lt65"], row["var_hr_lt65"] = l0, v0
         row["log_hr_ge65"], row["var_hr_ge65"] = l1, v1
         row["log_rhr"], row["var_rhr"] = lrhr, vrhr
-        row["rhr"] = round(math.exp(lrhr), 4)
-        row["rhr_lo"] = round(math.exp(lrhr - 1.96 * se_r), 4)
-        row["rhr_hi"] = round(math.exp(lrhr + 1.96 * se_r), 4)
+        row["rhr"] = float(math.exp(lrhr))
+        row["rhr_lo"] = float(math.exp(lrhr - 1.96 * se_r))
+        row["rhr_hi"] = float(math.exp(lrhr + 1.96 * se_r))
         eff_rows.append(row)
     df_eff = pd.DataFrame(eff_rows)
     df_eff.to_csv(RES_DIR / "pillar3_fda_efficacy_trials.csv", index=False)
@@ -958,6 +987,14 @@ def run_pillar3() -> dict:
 
     # Sensitivity 1: Including the 2 age-60 cutoff trials (k=21, N=23,342)
     meta_rhr_all21 = reml_meta(df_eff["log_rhr"].values, df_eff["var_rhr"].values)
+
+    # Sensitivity 1b: Strictly Phase III-only excluding pivotal Phase II HER2CLIMB
+    df_e65_p3 = df_e65[df_e65["phase"] == "Phase III"]
+    meta_rhr_p3_18 = reml_meta(df_e65_p3["log_rhr"].values, df_e65_p3["var_rhr"].values)
+    meta_rhr_p3_18["n_randomized"] = int(df_e65_p3["n_total"].sum())
+    df_eff_p3 = df_eff[df_eff["phase"] == "Phase III"]
+    meta_rhr_p3_20 = reml_meta(df_eff_p3["log_rhr"].values, df_eff_p3["var_rhr"].values)
+    meta_rhr_p3_20["n_randomized"] = int(df_eff_p3["n_total"].sum())
 
     # Sensitivity 2: Using biomarker-indicated populations for EMERALD (ESR1-mut) & CAPItello-291 (PIK3CA/AKT1/PTEN-altered)
     yi_bio, vi_bio = [], []
@@ -987,22 +1024,21 @@ def run_pillar3() -> dict:
     for r in tox_records:
         lrr, var, rr, (ci_l, ci_h) = rr_from_counts(r["e_ge65"], r["n_ge65"], r["e_lt65"], r["n_lt65"])
         rec = dict(r)
-        rec["pct_ge65"] = round(r["e_ge65"] / r["n_ge65"] * 100, 2)
-        rec["pct_lt65"] = round(r["e_lt65"] / r["n_lt65"] * 100, 2)
-        rec["rd_pp"] = round(rec["pct_ge65"] - rec["pct_lt65"], 2)
+        rec["pct_ge65"] = float(r["e_ge65"] / r["n_ge65"] * 100)
+        rec["pct_lt65"] = float(r["e_lt65"] / r["n_lt65"] * 100)
         rec["log_rr"], rec["var_rr"] = lrr, var
-        rec["rr"], rec["rr_lo"], rec["rr_hi"] = round(rr, 4), round(ci_l, 4), round(ci_h, 4)
+        rec["rr"], rec["rr_lo"], rec["rr_hi"] = float(rr), float(ci_l), float(ci_h)
         rd, vrd = rd_from_counts(r["e_ge65"], r["n_ge65"], r["e_lt65"], r["n_lt65"])
         rec["rd"] = rd
-        rec["rd_pp"] = round(rd * 100.0, 2)
+        rec["rd_pp"] = float(rd * 100.0)
         rec["var_rd"] = vrd
         # Control arm DiD if reported
         if "ctrl_n_ge65" in r:
             clrr, cvar, crr, (cci_l, cci_h) = rr_from_counts(r["ctrl_e_ge65"], r["ctrl_n_ge65"], r["ctrl_e_lt65"], r["ctrl_n_lt65"])
-            rec["ctrl_rr"] = round(crr, 4)
+            rec["ctrl_rr"] = float(crr)
             rec["log_rrr"] = lrr - clrr
             rec["var_rrr"] = var + cvar
-            rec["rrr"] = round(math.exp(rec["log_rrr"]), 4)
+            rec["rrr"] = float(math.exp(rec["log_rrr"]))
         tox_rows.append(rec)
     df_tox = pd.DataFrame(tox_rows)
     df_tox.to_csv(RES_DIR / "pillar3_fda_toxicity_trials.csv", index=False)
@@ -1010,6 +1046,7 @@ def run_pillar3() -> dict:
     tox_meta = {}
     tox_meta_pdf_only = {}
     tox_meta_exact = {}
+    tox_meta_phase3_only = {}
     tox_did = {}
     for ep in ["grade3plus", "sae", "discontinuation"]:
         sub = df_tox[df_tox["endpoint"] == ep]
@@ -1022,16 +1059,22 @@ def run_pillar3() -> dict:
         m["n_exp_total"] = int((sub["n_ge65"] + sub["n_lt65"]).sum())
         m["n_exp_ge65"] = int(sub["n_ge65"].sum())
         m["n_exp_lt65"] = int(sub["n_lt65"].sum())
-        m["weighted_pct_ge65"] = round(float(sub["e_ge65"].sum() / sub["n_ge65"].sum() * 100), 2)
-        m["weighted_pct_lt65"] = round(float(sub["e_lt65"].sum() / sub["n_lt65"].sum() * 100), 2)
-        m["pooled_rd_pp"] = round(rd_est, 2)
-        m["pooled_rd_pp_ci"] = [round(rd_est - rd_t * rd_se, 2), round(rd_est + rd_t * rd_se, 2)]
+        m["weighted_pct_ge65"] = float(sub["e_ge65"].sum() / sub["n_ge65"].sum() * 100)
+        m["weighted_pct_lt65"] = float(sub["e_lt65"].sum() / sub["n_lt65"].sum() * 100)
+        m["pooled_rd_pp"] = float(rd_est)
+        m["pooled_rd_pp_ci"] = [float(rd_est - rd_t * rd_se), float(rd_est + rd_t * rd_se)]
         m["pooled_rd_pp_p"] = m_rd["p_hksj"]
         tox_meta[ep] = m
 
         # Sensitivity: FDA Review PDF-only subset (excluding USPI-only additions)
         sub_pdf = sub[sub["in_pdf"] == True]
         tox_meta_pdf_only[ep] = reml_meta(sub_pdf["log_rr"].values, sub_pdf["var_rr"].values)
+        tox_meta_pdf_only[ep]["n_exp_total"] = int((sub_pdf["n_ge65"] + sub_pdf["n_lt65"]).sum())
+
+        # Sensitivity: Phase III-only subset (excluding pivotal Phase II HER2CLIMB; note HER2CLIMB-05 is Phase III NCT05132582)
+        sub_p3 = sub[sub["trial"] != "HER2CLIMB"]
+        tox_meta_phase3_only[ep] = reml_meta(sub_p3["log_rr"].values, sub_p3["var_rr"].values)
+        tox_meta_phase3_only[ep]["n_exp_total"] = int((sub_p3["n_ge65"] + sub_p3["n_lt65"]).sum())
 
         # Sensitivity: integer table counts only (percentage-reconstructed cells excluded)
         sub_ex = sub[sub["count_exact"] == True]
@@ -1062,10 +1105,10 @@ def run_pillar3() -> dict:
             se_wald_pp = (math.log(m_did_rd["ci_wald_hi"]) - math.log(m_did_rd["ci_wald_lo"])) / (2.0 * 1.96) * 100.0
             tox_did[ep]["did_rd_pp"] = {
                 "k": int(len(did_rds)),
-                "est_pp": round(est_pp, 2),
-                "ci_hksj_pp": [round(est_pp - t_drd * se_hksj_pp, 2), round(est_pp + t_drd * se_hksj_pp, 2)],
+                "est_pp": float(est_pp),
+                "ci_hksj_pp": [float(est_pp - t_drd * se_hksj_pp), float(est_pp + t_drd * se_hksj_pp)],
                 "p_hksj": m_did_rd["p_hksj"],
-                "ci_wald_pp": [round(est_pp - 1.96 * se_wald_pp, 2), round(est_pp + 1.96 * se_wald_pp, 2)],
+                "ci_wald_pp": [float(est_pp - 1.96 * se_wald_pp), float(est_pp + 1.96 * se_wald_pp)],
                 "p_wald": m_did_rd["p_wald"],
             }
 
@@ -1080,16 +1123,28 @@ def run_pillar3() -> dict:
                 row = g.iloc[0]
                 tox_by_class[ep][cls] = {"k": 1, "est": float(row["rr"]), "ci_hksj_lo": float(row["rr_lo"]), "ci_hksj_hi": float(row["rr_hi"])}
 
-    # Regulatory reporting audit across 21 official FDA Review PDFs
+    # Regulatory reporting audit across 21 official FDA Review PDFs (20 Phase III + 1 Phase II HER2CLIMB)
     reporting_audit = {
         "n_reviews_total": len(eff_trials),
+        "n_phase3_reviews": int((df_eff["phase"] == "Phase III").sum()),
+        "n_phase2_reviews": int((df_eff["phase"] == "Phase II").sum()),
+        "phase2_trials": df_eff.loc[df_eff["phase"] == "Phase II", "trial"].tolist(),
         "n_randomized_total": int(df_eff["n_total"].sum()),
         "n_cutoff_65_eff": int((df_eff["cutoff"] == 65).sum()),
         "n_cutoff_60_eff": int((df_eff["cutoff"] == 60).sum()),
         "n_reports_ge75_eff": int(df_eff["reports_ge75_eff"].sum()),
-        "pct_missing_ge75_eff": round((1.0 - df_eff["reports_ge75_eff"].mean()) * 100, 1),
+        "n_missing_ge75_eff": int((~df_eff["reports_ge75_eff"]).sum()),
+        "pct_missing_ge75_eff": float((1.0 - df_eff["reports_ge75_eff"].mean()) * 100),
         "ge75_efficacy_trials": df_eff.loc[df_eff["reports_ge75_eff"], "trial"].tolist(),
-        "ge75_enrollment_primary_rule": "integer all-randomized counts only",
+        "ge75_enrollment_primary_rule": "all-randomized integer counts (including exact sums of 75–84 and ≥85 demographic bands)",
+        "n_integer_ge75_reviews": int(df_eff["ge75_in_primary_pool"].sum()),
+        "n_integer_ge75_events": int(df_eff.loc[df_eff["ge75_in_primary_pool"], "n_ge75"].sum()),
+        "n_integer_ge75_denom": int(df_eff.loc[df_eff["ge75_in_primary_pool"], "ge75_denom"].sum()),
+        "emerald_ge75_signal": {
+            "n_ge75": 86, "itt_hr_lt75": 0.642, "itt_ci_lt75": [0.498, 0.826],
+            "itt_hr_ge75": 0.767, "itt_ci_ge75": [0.439, 1.330],
+            "esr1_hr_ge75": 0.514, "esr1_ci_ge75": [0.193, 1.273],
+        },
         "extenet_sae_excluded": (
             "ExteNET was omitted from the serious-adverse-event meta-analysis. The review states an age contrast "
             "of 9.9% versus 7.0% without arm-specific counts. Placebo rates of 8% and 6% used previously are not in the cited extract."
@@ -1120,10 +1175,13 @@ def run_pillar3() -> dict:
         },
         "efficacy_sensitivities": {
             "all_21_including_age60": meta_rhr_all21,
+            "phase3_only_18_age65": meta_rhr_p3_18,
+            "phase3_only_20_all_cutoffs": meta_rhr_p3_20,
             "biomarker_indicated_19": meta_rhr_biomarker,
         },
         "toxicity_meta_primary": tox_meta,
         "toxicity_meta_pdf_only_sensitivity": tox_meta_pdf_only,
+        "toxicity_meta_phase3_only_sensitivity": tox_meta_phase3_only,
         "toxicity_meta_exact_counts_only": tox_meta_exact,
         "toxicity_control_arm_did_rrr": tox_did,
         "toxicity_by_drug_class": tox_by_class,
@@ -1294,12 +1352,22 @@ def run_pillar2(ct_df: pd.DataFrame, p3: dict) -> dict:
     # ≥75 primary pool uses only reviews with an integer all-randomized count.
     fda_df = pd.DataFrame(p3["trial_level_efficacy"])
     fda65_pool = logit_prop_meta(fda_df["n_ge65"].values, fda_df["n_total"].values)
+    fda_df_p3 = fda_df[fda_df["phase"] == "Phase III"]
+    fda65_p3_pool = logit_prop_meta(fda_df_p3["n_ge65"].values, fda_df_p3["n_total"].values)
     fda75_primary = fda_df[fda_df["ge75_in_primary_pool"] == True].copy()
     fda75_pool = logit_prop_meta(fda75_primary["n_ge75"].values, fda75_primary["ge75_denom"].values)
+    fda75_p3 = fda75_primary[fda75_primary["phase"] == "Phase III"].copy()
+    fda75_p3_pool = logit_prop_meta(fda75_p3["n_ge75"].values, fda75_p3["ge75_denom"].values)
     fda75_stated = fda_df[fda_df["ge75_population"] == "randomized_stated_percent"].copy()
     fda75_stated_pool = None
     if len(fda75_stated) >= 2:
         fda75_stated_pool = logit_prop_meta(fda75_stated["n_ge75"].values, fda75_stated["ge75_denom"].values)
+    elif len(fda75_stated) == 1:
+        r0 = fda75_stated.iloc[0]
+        fda75_stated_pool = {
+            "k": 1, "trial": r0["trial"], "total_n": int(r0["ge75_denom"]),
+            "total_events": int(r0["n_ge75"]), "stated_pct": float(r0["pct_ge75"]),
+        }
     legacy = fda_df[fda_df["pct_ge75_legacy"].notna()].copy()
     legacy["n_ge75_legacy"] = (legacy["n_total"] * legacy["pct_ge75_legacy"] / 100.0).round()
     fda75_legacy_pool = logit_prop_meta(legacy["n_ge75_legacy"].values, legacy["n_total"].values)
@@ -1336,30 +1404,32 @@ def run_pillar2(ct_df: pd.DataFrame, p3: dict) -> dict:
             "region": b,
             "inc_cases_all": gpop["incidence"]["all"]["cases"],
             "mort_cases_all": gpop["mortality"]["all"]["cases"],
-            "inc_ge65_pct": round(inc["ge65_pct"], 4),
-            "inc_65_74_pct": round(inc["65_74_pct"], 4),
-            "inc_ge75_pct": round(inc["ge75_pct"], 4),
-            "mort_ge65_pct": round(mort["ge65_pct"], 4),
-            "mort_ge75_pct": round(mort["ge75_pct"], 4),
+            "inc_ge65_pct": float(inc["ge65_pct"]),
+            "inc_65_74_pct": float(inc["65_74_pct"]),
+            "inc_ge75_pct": float(inc["ge75_pct"]),
+            "mort_ge65_pct": float(mort["ge65_pct"]),
+            "mort_ge75_pct": float(mort["ge75_pct"]),
             # CT.gov categorical >=65 PPR & PMR (participant-weighted & REML)
-            "ctgov_ppr_ge65_wt": round(ct65_pool["weighted_pct"] / inc["ge65_pct"], 4),
-            "ctgov_ppr_ge65_reml": round(ct65_pool["reml_pct"] / inc["ge65_pct"], 4),
-            "ctgov_ppr_ge65_ci": [round(ct65_pool["ci_lo_pct"] / inc["ge65_pct"], 4), round(ct65_pool["ci_hi_pct"] / inc["ge65_pct"], 4)],
-            "ctgov_pmr_ge65_wt": round(ct65_pool["weighted_pct"] / mort["ge65_pct"], 4),
+            "ctgov_ppr_ge65_wt": float(ct65_pool["weighted_pct"] / inc["ge65_pct"]),
+            "ctgov_ppr_ge65_reml": float(ct65_pool["reml_pct"] / inc["ge65_pct"]),
+            "ctgov_ppr_ge65_ci": [float(ct65_pool["ci_lo_pct"] / inc["ge65_pct"]), float(ct65_pool["ci_hi_pct"] / inc["ge65_pct"])],
+            "ctgov_pmr_ge65_wt": float(ct65_pool["weighted_pct"] / mort["ge65_pct"]),
             # FDA Pivotal 21-trial >=65 PPR & PMR
-            "fda_ppr_ge65_wt": round(fda65_pool["weighted_pct"] / inc["ge65_pct"], 4),
-            "fda_ppr_ge65_reml": round(fda65_pool["reml_pct"] / inc["ge65_pct"], 4),
-            "fda_ppr_ge65_ci": [round(fda65_pool["ci_lo_pct"] / inc["ge65_pct"], 4), round(fda65_pool["ci_hi_pct"] / inc["ge65_pct"], 4)],
-            "fda_pmr_ge65_wt": round(fda65_pool["weighted_pct"] / mort["ge65_pct"], 4),
-            # FDA Pivotal 8-trial integer >=75 PPR & PMR
-            "fda_ppr_ge75_wt": round(fda75_pool["weighted_pct"] / inc["ge75_pct"], 4),
-            "fda_ppr_ge75_reml": round(fda75_pool["reml_pct"] / inc["ge75_pct"], 4),
-            "fda_ppr_ge75_ci": [round(fda75_pool["ci_lo_pct"] / inc["ge75_pct"], 4), round(fda75_pool["ci_hi_pct"] / inc["ge75_pct"], 4)],
-            "fda_pmr_ge75_wt": round(fda75_pool["weighted_pct"] / mort["ge75_pct"], 4),
-            "fda_pmr_ge75_reml": round(fda75_pool["reml_pct"] / mort["ge75_pct"], 4),
+            "fda_ppr_ge65_wt": float(fda65_pool["weighted_pct"] / inc["ge65_pct"]),
+            "fda_ppr_ge65_reml": float(fda65_pool["reml_pct"] / inc["ge65_pct"]),
+            "fda_ppr_ge65_ci": [float(fda65_pool["ci_lo_pct"] / inc["ge65_pct"]), float(fda65_pool["ci_hi_pct"] / inc["ge65_pct"])],
+            "fda_pmr_ge65_wt": float(fda65_pool["weighted_pct"] / mort["ge65_pct"]),
+            # FDA Pivotal 11-trial integer >=75 PPR & PMR (plus Phase III-only k=10 sensitivity)
+            "fda_ppr_ge75_wt": float(fda75_pool["weighted_pct"] / inc["ge75_pct"]),
+            "fda_ppr_ge75_reml": float(fda75_pool["reml_pct"] / inc["ge75_pct"]),
+            "fda_ppr_ge75_ci": [float(fda75_pool["ci_lo_pct"] / inc["ge75_pct"]), float(fda75_pool["ci_hi_pct"] / inc["ge75_pct"])],
+            "fda_pmr_ge75_wt": float(fda75_pool["weighted_pct"] / mort["ge75_pct"]),
+            "fda_pmr_ge75_reml": float(fda75_pool["reml_pct"] / mort["ge75_pct"]),
+            "fda_ppr_ge75_p3_wt": float(fda75_p3_pool["weighted_pct"] / inc["ge75_pct"]),
+            "fda_pmr_ge75_p3_wt": float(fda75_p3_pool["weighted_pct"] / mort["ge75_pct"]),
             # FDA Metastatic vs Early >=75 PPR
-            "fda_met_ppr_ge75_wt": round(fda75_by_setting["Metastatic"]["weighted_pct"] / inc["ge75_pct"], 4),
-            "fda_early_ppr_ge75_wt": round(fda75_by_setting["Early"]["weighted_pct"] / inc["ge75_pct"], 4),
+            "fda_met_ppr_ge75_wt": float(fda75_by_setting["Metastatic"]["weighted_pct"] / inc["ge75_pct"]),
+            "fda_early_ppr_ge75_wt": float(fda75_by_setting["Early"]["weighted_pct"] / inc["ge75_pct"]),
         }
         ppr_matrix.append(row)
     pd.DataFrame(ppr_matrix).to_csv(RES_DIR / "pillar2_globocan_ppr_matrix.csv", index=False)
@@ -1403,7 +1473,9 @@ def run_pillar2(ct_df: pd.DataFrame, p3: dict) -> dict:
             "est_ge75_weighted_pct": round(float(df_cont["est_ge75"].sum() / df_cont["n_total"].sum() * 100), 2) if len(df_cont) else None,
         },
         "fda_pivotal_ge65": fda65_pool,
+        "fda_pivotal_ge65_phase3_only": fda65_p3_pool,
         "fda_pivotal_ge75": fda75_pool,
+        "fda_pivotal_ge75_phase3_only": fda75_p3_pool,
         "fda_pivotal_ge75_stated_percent_not_pooled": fda75_stated_pool,
         "fda_pivotal_ge75_legacy_contaminated": fda75_legacy_pool,
         "fda_ge65_by_setting": fda65_by_setting,
@@ -1671,13 +1743,13 @@ def run_pillar4() -> dict:
         relax_table.append({
             "scenario": label,
             "eligible_n": n_el,
-            "tef_pct": round(n_el / n_old * 100, 2),
+            "tef_pct": float(n_el / n_old * 100),
             "recovered_n": n_added,
-            "recovered_pp": round(n_added / n_old * 100, 2),
-            "cohort_24m_os_pct": round(os24_all, 1),
-            "cohort_60m_os_pct": round(os60_all, 1),
-            "recovered_only_24m_os_pct": os24_added,
-            "delta_24m_os_pp": round(os24_all - base_os24, 2),
+            "recovered_pp": float(n_added / n_old * 100),
+            "cohort_24m_os_pct": float(os24_all),
+            "cohort_60m_os_pct": float(os60_all),
+            "recovered_only_24m_os_pct": float(km_add.predict(24.0) * 100.0) if n_added >= 10 else None,
+            "delta_24m_os_pp": float(os24_all - base_os24),
         })
     pd.DataFrame(relax_table).to_csv(RES_DIR / "pillar4_relaxation_simulation.csv", index=False)
 
@@ -1753,9 +1825,9 @@ def run_pillar4() -> dict:
     def extract_cox(cph, var):
         s = cph.summary.loc[var]
         return {
-            "hr": round(float(s["exp(coef)"]), 3),
-            "ci_lo": round(float(s["exp(coef) lower 95%"]), 3),
-            "ci_hi": round(float(s["exp(coef) upper 95%"]), 3),
+            "hr": float(s["exp(coef)"]),
+            "ci_lo": float(s["exp(coef) lower 95%"]),
+            "ci_hi": float(s["exp(coef) upper 95%"]),
             "p": float(s["p"]),
         }
 
@@ -1883,14 +1955,14 @@ def run_pillar4() -> dict:
         "seed": 20261214,
         "contrast": "Removal of the age cap, prior-malignancy exclusion, and male-sex exclusion versus the prespecified observable restrictions",
         "tef_gain_pp": {
-            "estimate": round(obs_tef_gain, 2),
-            "ci_lo": round(float(np.quantile(tef_gains, 0.025)), 2),
-            "ci_hi": round(float(np.quantile(tef_gains, 0.975)), 2),
+            "estimate": float(obs_tef_gain),
+            "ci_lo": float(np.quantile(tef_gains, 0.025)),
+            "ci_hi": float(np.quantile(tef_gains, 0.975)),
         },
         "delta_24m_os_pp": {
-            "estimate": round(obs_os_delta, 2),
-            "ci_lo": round(float(np.quantile(os_deltas, 0.025)), 2),
-            "ci_hi": round(float(np.quantile(os_deltas, 0.975)), 2),
+            "estimate": float(obs_os_delta),
+            "ci_lo": float(np.quantile(os_deltas, 0.025)),
+            "ci_hi": float(np.quantile(os_deltas, 0.975)),
         },
     }
 
@@ -2029,7 +2101,7 @@ def main():
     write_raw_sha256()
 
     master = {
-        "study": "Study — Phase III Breast Cancer Older-Adult Representation Gap, FDA Efficacy-Toxicity Divergence & Real-World Extrapolation Audit",
+        "study": "Article 11 (B10) — Phase III Breast Cancer Older-Adult Representation Gap, FDA Efficacy-Toxicity Divergence & Real-World Extrapolation Audit",
         "pillar1_ctgov_audit": p1,
         "pillar2_globocan_ppr": p2,
         "pillar3_fda_meta_analysis": p3,
